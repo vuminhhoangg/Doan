@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scraper</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    label { display:block; margin-bottom:8px; font-weight:600 }
+    select, button { padding: 8px 12px; font-size: 14px }
+    .row { margin-bottom: 16px }
+    #result { margin-top: 16px; white-space:pre-wrap; background:#f6f6f6; padding:12px; border-radius:6px }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Scraper Control</h1>
+    <p>Select the scrape type and click <strong>Start Scrape</strong>.</p>
+
+    <div class="row">
+      <label for="scrape-type">Scrape Type</label>
+      <select id="scrape-type">
+        <option value="brand">Brand</option>
+        <option value="category">Category</option>
+        <option value="racket">Racket</option>
+        <option value="shoe">Shoe</option>
+        <option value="sock">Sock</option>
+        <option value="shuttlecock">Shuttlecock</option>
+        <option value="racket_string">Racket String</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label for="source">Source URL (optional)</label>
+      <input id="source" type="text" placeholder="Optional seed URL or brand page" style="width:100%; padding:8px;" />
+    </div>
+
+    <div class="row">
+      <button id="start-btn">Start Scrape</button>
+      <button id="clear-btn" style="margin-left:8px;">Clear Result</button>
+    </div>
+
+    <div id="result">Result will appear here...</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('start-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultEl = document.getElementById('result');
+
+    btn.addEventListener('click', async () => {
+      const type = document.getElementById('scrape-type').value;
+      const source = document.getElementById('source').value.trim();
+      resultEl.textContent = 'Starting scrape...';
+
+      try {
+        const resp = await fetch(window.location.pathname + 'run/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type, source })
+        });
+        const data = await resp.json();
+        resultEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        resultEl.textContent = 'Request error: ' + err.message;
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      resultEl.textContent = 'Result will appear here...';
+    });
+  </script>
+</body>
+</html>

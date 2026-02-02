@@ -1,0 +1,120 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<style>
+    html,
+    body {
+        height: 100%;
+        margin: 0;
+    }
+
+    #dashboard {
+        height: calc(100vh - 52px - 39px - 40px - 40px - 40px);
+    }
+</style>
+
+<div id="dashboard">
+    <h1>Admin Dashboard</h1>
+
+    <div style="margin-top:10px;">
+        <select id="statType">
+            <option value="weekly">Current week</option>
+            <option value="daily">Current month</option>
+            <option value="monthly">Current year</option>
+        </select>
+    </div>
+    <canvas id="chart"></canvas>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const weekly = JSON.parse('{{ weekly|escapejs }}');
+    const daily = JSON.parse('{{ daily|escapejs }}');
+    const monthly = JSON.parse('{{ monthly|escapejs }}');
+
+    const ctx = document.getElementById("chart");
+    let chart;
+
+    function render(type) {
+        let labels = [];
+        let revenue = [];
+        let orders = [];
+
+        if (type === "weekly") {
+            labels = weekly.map(x => x.label);
+            revenue = weekly.map(x => Number(x.revenue));
+            orders = weekly.map(x => Number(x.order_count));
+        }
+
+        if (type === "daily") {
+            labels = daily.map(x => x.label);
+            revenue = daily.map(x => Number(x.revenue));
+            orders = daily.map(x => Number(x.order_count));
+        }
+
+        if (type === "monthly") {
+            labels = monthly.map(x => x.label);
+            revenue = monthly.map(x => Number(x.revenue));
+            orders = monthly.map(x => Number(x.order_count));
+        }
+
+        if (chart) chart.destroy();
+
+        chart = new Chart(ctx, {
+            data: {
+                labels,
+                datasets: [
+                    {
+                        type: "bar",
+                        label: "Revenue",
+                        data: revenue,
+                        yAxisID: "y",
+                        backgroundColor: "rgba(54, 162, 235, 0.6)",
+                    },
+                    {
+                        type: "line",
+                        label: "Number of orders",
+                        data: orders,
+                        yAxisID: "y1",
+                        borderColor: "rgba(255, 99, 132, 1)",
+                        fill: false,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                },
+                scales: {
+                    y: {
+                        position: "left",
+                        title: { display: true, text: "Revenue" }
+                    },
+                    y1: {
+                        position: "right",
+                        grid: { drawOnChartArea: false },
+                        title: { display: true, text: "Number of orders" },
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0,
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    document.getElementById("statType").addEventListener("change", e => {
+        render(e.target.value);
+    });
+
+    render("weekly");
+</script>
+
+{% endblock %}

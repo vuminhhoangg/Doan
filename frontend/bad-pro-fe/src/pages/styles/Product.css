@@ -1,0 +1,380 @@
+.product-page {
+    background: inherit;
+    overflow-x: hidden;
+}
+
+.product-hero-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff7a45 0%, #ff8c42 100%);
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-hero-floating-1,
+.product-hero-floating-2 {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.product-hero-floating-1 {
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    right: -50px;
+    animation: float-slow 8s ease-in-out infinite;
+}
+
+.product-hero-floating-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -30px;
+    left: -30px;
+    animation: float-slow 10s ease-in-out infinite;
+}
+
+.product-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.product-hero-title {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    line-height: 1.2;
+}
+
+.product-hero-description {
+    font-size: 18px;
+    margin-bottom: 40px;
+    opacity: 0.95;
+    line-height: 1.6;
+}
+
+.product-list-section {
+    position: relative;
+    padding: 80px 20px;
+}
+
+.product-list-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(
+            circle at 20% 50%,
+            rgba(255, 122, 69, 0.1) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(255, 140, 66, 0.1) 0%,
+            transparent 50%
+        );
+    pointer-events: none;
+}
+
+.product-list-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Tìm kiếm */
+.product-search-section {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 32px;
+}
+
+.product-search-section .ant-input-search {
+    border-radius: 8px;
+}
+
+.product-search-section .ant-input:hover,
+.product-search-section .ant-input:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1) !important;
+}
+
+/* Bộ lọc */
+.product-filter-section {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+}
+
+.product-filter-section .ant-select {
+    border-radius: 8px;
+}
+
+.product-filter-section .ant-select-selector {
+    border-radius: 8px !important;
+    border: 2px solid #f0f0f0 !important;
+    transition: all 0.3s ease;
+}
+
+.product-filter-section .ant-select-selector:hover {
+    border-color: #667eea !important;
+}
+
+.product-filter-section .ant-select-focused .ant-select-selector {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1) !important;
+}
+
+/* Thông tin kết quả */
+.product-result-info {
+    background: linear-gradient(
+        135deg,
+        rgba(102, 126, 234, 0.1) 0%,
+        rgba(118, 75, 162, 0.05) 100%
+    );
+    padding: 16px 20px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    margin-bottom: 24px;
+}
+
+/* Lưới sản phẩm */
+.product-list-content .ant-row {
+    width: 100%;
+}
+
+/* Nút xóa bộ lọc */
+.product-filter-section .ant-btn {
+    border-radius: 8px !important;
+    transition: all 0.3s ease;
+}
+
+.product-filter-section .ant-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+/* Promotion Section */
+.product-promo-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 60px 20px;
+    margin: 40px 20px;
+    border-radius: 16px;
+}
+
+.product-promo-floating-1,
+.product-promo-floating-2 {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+}
+
+.product-promo-floating-1 {
+    width: 200px;
+    height: 200px;
+    top: -50px;
+    right: -50px;
+}
+
+.product-promo-floating-2 {
+    width: 150px;
+    height: 150px;
+    bottom: -30px;
+    left: 10%;
+}
+
+.product-promo-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-promo-btn {
+    background: white !important;
+    color: #667eea !important;
+    border: none !important;
+    font-weight: 600;
+    border-radius: 8px;
+    height: 48px;
+    transition: all 0.3s ease;
+}
+
+.product-promo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
+}
+
+.product-promo-card-btn {
+    background: linear-gradient(135deg, #ff7a45 0%, #ff8c42 100%) !important;
+    border: none !important;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.product-promo-card-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 122, 69, 0.3) !important;
+}
+
+/* CTA Section */
+.product-cta-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #20b2aa 0%, #008b8b 100%);
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+    margin-top: 40px;
+}
+
+.product-cta-floating-1,
+.product-cta-floating-2 {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.product-cta-floating-1 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    left: -100px;
+}
+
+.product-cta-floating-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -50px;
+    right: -50px;
+}
+
+.product-cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.product-cta-primary-btn {
+    background: white !important;
+    color: #20b2aa !important;
+    border: none !important;
+    font-weight: 600;
+    font-size: 16px;
+    height: 48px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.product-cta-primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.product-cta-secondary-btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border: 2px solid white !important;
+    font-weight: 600;
+    font-size: 16px;
+    height: 48px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.product-cta-secondary-btn:hover {
+    background: white !important;
+    color: #20b2aa !important;
+    transform: translateY(-2px);
+}
+
+@keyframes float-slow {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@media (max-width: 768px) {
+    .product-hero-title {
+        font-size: 32px;
+    }
+
+    .product-hero-description {
+        font-size: 16px;
+    }
+
+    .product-search-section {
+        padding: 16px;
+    }
+
+    .product-filter-section {
+        padding: 16px;
+    }
+
+    .product-promo-section {
+        margin: 20px;
+        padding: 40px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-hero-section {
+        padding: 60px 16px;
+        min-height: 400px;
+    }
+
+    .product-hero-title {
+        font-size: 24px;
+        margin-bottom: 16px;
+    }
+
+    .product-hero-description {
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .product-search-section {
+        padding: 12px;
+        margin-bottom: 16px;
+    }
+
+    .product-filter-section {
+        padding: 12px;
+        margin-bottom: 16px;
+    }
+
+    .product-result-info {
+        padding: 12px 16px;
+        margin-bottom: 16px;
+    }
+
+    .product-cta-section {
+        padding: 60px 20px;
+    }
+
+    .product-list-section {
+        padding: 40px 16px;
+    }
+}

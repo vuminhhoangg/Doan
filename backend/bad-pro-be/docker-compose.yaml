@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: badpro-db
+    restart: always
+    environment:
+      POSTGRES_USER: badpro_system
+      POSTGRES_PASSWORD: abcd1234
+      POSTGRES_DB: badpro_system
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: badpro-redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: badpro-be
+    command: python manage.py runserver
+    volumes:
+      - .:/be
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_SETTINGS_MODULE: bad_pro.settings
+      DATABASE_URL: postgres://badpro_system:abcd1234@db:5432/badpro_system
+      CACHE_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+
+  celery:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: badpro-celery
+    command: celery -A project_name worker -l info
+    volumes:
+      - .:/be
+    environment:
+      DJANGO_SETTINGS_MODULE: bad_pro.settings
+      DATABASE_URL: postgres://badpro_system:abcd1234@db:5432/badpro_system
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CACHE_URL: redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+
+volumes:
+  db_data:

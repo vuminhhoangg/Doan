@@ -1,0 +1,43 @@
+.feedback-card {
+    border-radius: 8px;
+    border: 1px solid #f0f0f0;
+    background: #fff;
+    transition: all 0.3s ease;
+}
+
+.feedback-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #e6e6e6;
+}
+
+.feedback-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.feedback-author {
+    font-size: 14px;
+    color: #262626;
+}
+
+.feedback-date {
+    font-size: 12px;
+}
+
+.feedback-comment {
+    font-size: 14px;
+    color: #595959;
+    margin: 0;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .feedback-comment {
+        font-size: 13px;
+    }
+
+    .feedback-author {
+        font-size: 13px;
+    }
+}

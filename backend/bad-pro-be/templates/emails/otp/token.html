@@ -1,0 +1,12 @@
+{% extends "emails/base.html" %}
+
+{% block email_content %}
+  <p>Dear {{fullname}},</p>
+  <p>Thank you for your request.</p>
+  <p>As requested, please find your one-time password (OTP) token below:</p>
+  <ol>
+   <li>Your OTP Code: {{ otp }}</li>
+   <li>This code is valid for the next: {{ expire_in }} minutes</li>
+  </ol>
+  <p>If you did not request this code, please disregard this email.</p>
+{% endblock %}
